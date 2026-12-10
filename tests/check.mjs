@@ -11,7 +11,7 @@ const pages = [];
 const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') && pages.push(p); } };
 walk(dist);
 
-const projects = ['ergo', 'lacuna', 'btwn-the-dots', 'render', 'robotics'];
+const projects = ['ergo', 'maxx-impact-path', 'lacuna', 'btwn-the-dots', 'render', 'robotics'];
 for (const s of projects) ok(existsSync(join(dist, 'work', s, 'index.html')), `page for ${s}`);
 ok(existsSync(join(dist, 'index.html')), 'front page');
 ok(existsSync(join(dist, '404.html')), '404 page');

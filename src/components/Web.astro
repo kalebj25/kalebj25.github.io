@@ -25,7 +25,7 @@ const pos = (i: number) => `left: ${at[i].x.toFixed(2)}%; top: ${at[i].y.toFixed
       ))}
     </svg>
     {nodes.map((n, i) => n.kind === 'project' || n.kind === 'next' ? (
-      <button class:list={['node', n.kind]} style={`${pos(i)}; --c: ${n.color}`} data-i={i}
+      <button class:list={['node', n.kind]} style={`${pos(i)}; --c: ${n.color}${n.ring ? `; --r: ${n.ring}` : ''}`} data-i={i}
         aria-haspopup="dialog" aria-label={`${n.label}: open its card`}>
         <span class="dot" aria-hidden="true"></span>
         <span class="name">{n.label}</span>
@@ -80,7 +80,7 @@ const pos = (i: number) => `left: ${at[i].x.toFixed(2)}%; top: ${at[i].y.toFixed
 
   .dot { display: block; border-radius: 50%; }
   .idea .dot { width: 9px; height: 9px; background: var(--rule); }
-  .project .dot { width: 18px; height: 18px; background: var(--c); transition: box-shadow .25s ease; }
+  .project .dot { width: 18px; height: 18px; background: var(--c); border: 3px solid var(--r, var(--c)); transition: box-shadow .25s ease; }
   .project[aria-expanded='true'] .dot { box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 20%, transparent); }
   .next .dot { width: 18px; height: 18px; border: 1.5px dashed var(--muted); }
   .me .dot { width: 12px; height: 12px; background: var(--ink); }

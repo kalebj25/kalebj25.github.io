@@ -21,7 +21,7 @@ const light = p.ground.toUpperCase() === '#FFFFFF';
           <a class="tap mono" href="/#bench">← The bench</a>
           <a class="tap who" href="/">Kaleb Jackson</a>
         </header>
-        <div class="hero">
+        <div class:list={['hero', { wide: p.demo }]}>
           <div class="words">
             <div class="mono kicker">{p.no} · {p.kind} · {p.status}</div>
             {p.logo
@@ -29,7 +29,12 @@ const light = p.ground.toUpperCase() === '#FFFFFF';
               : <h1 id="p-h">{p.name}</h1>}
             <p>{p.line}</p>
           </div>
-          <div class="shot" role="img" aria-label={`Placeholder for ${p.image}`}>[ {p.image} ]</div>
+          {p.demo
+            ? <figure class="demo">
+                <video src={p.demo.laptop} poster={p.demo.laptopPoster} autoplay muted loop playsinline preload="metadata" aria-label={`${p.name}: a silent walk-through on a laptop`}></video>
+                <figcaption class="mono">{p.demo.note}</figcaption>
+              </figure>
+            : <div class="shot" role="img" aria-label={`Placeholder for ${p.image}`}>[ {p.image} ]</div>}
         </div>
         <div class="pager">
           <nav aria-label="Projects" class="pips">
@@ -56,18 +61,40 @@ const light = p.ground.toUpperCase() === '#FFFFFF';
       </section>
 
       <section class="row three">
-        <div><h2 class="label">What it is</h2><p>[In your words: the idea, and why it exists]</p></div>
-        <div><h2 class="label">How it's made</h2><p>[The tools, the process, what you learned]</p></div>
-        <div><h2 class="label">Where it's going</h2><p>[What's next for it]</p></div>
+        <div><h2 class="label">What it is</h2><p>{p.about?.what ?? '[In your words: the idea, and why it exists]'}</p></div>
+        <div><h2 class="label">How it's made</h2><p>{p.about?.how ?? '[The tools, the process, what you learned]'}</p></div>
+        <div><h2 class="label">Where it's going</h2><p>{p.about?.next ?? '[What\'s next for it]'}</p></div>
       </section>
 
-      <section class="gallery" aria-label="Gallery">
-        <div>[ image ]</div><div>[ image ]</div><div>[ image ]</div>
-      </section>
+      {p.demo
+        ? <section class="row phone-demo" aria-labelledby="v-h">
+            <h2 id="v-h" class="label">In the video</h2>
+            <div class="body split">
+              <ol class="seen">
+                <li>A coach's day at a glance</li>
+                <li>The roster, sorted by who's improving</li>
+                <li>One player's progress through the season</li>
+                <li>An AI-drafted summary, approved by a coach before it's shared</li>
+                <li>The week: practices, evaluations and each player's own work</li>
+                <li>On a phone: timing a rep at the field</li>
+                <li>On a phone: a player's week, and a medal for finishing it</li>
+              </ol>
+              <video class="phone" src={p.demo.phone} poster={p.demo.phonePoster} autoplay muted loop playsinline preload="metadata" aria-label={`${p.name}: a silent walk-through on a phone`}></video>
+            </div>
+          </section>
+        : <section class="gallery" aria-label="Gallery">
+            <div>[ image ]</div><div>[ image ]</div><div>[ image ]</div>
+          </section>}
 
       <Foot />
     </div>
   </main>
+  <script>
+    // Moving pictures only for people who haven't asked for less motion; they get controls instead.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('video').forEach((v) => { v.pause(); v.removeAttribute('autoplay'); v.controls = true; });
+    }
+  </script>
 </Base>
 
 <style>
@@ -91,6 +118,10 @@ const light = p.ground.toUpperCase() === '#FFFFFF';
   .pips a[aria-current] span { width: 28px; opacity: 1; }
   .next { min-height: 48px; padding: 0 22px; border-radius: 24px; background: var(--k); color: var(--g); font-weight: 700; display: inline-flex; align-items: center; }
   .field .next:hover { color: var(--g); }
+  .hero.wide .words { flex-basis: 100%; }
+  .demo { flex: 1 1 100%; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .demo video { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; background: var(--k); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35); }
+  .demo figcaption { font-size: 12px; opacity: 0.7; }
   @media (max-width: 640px) { .shot { aspect-ratio: 4 / 3; } .words p { font-size: 18px; } .gallery { grid-template-columns: repeat(2, 1fr); } }
 
   .links { display: flex; flex-direction: column; gap: 14px; }
@@ -103,6 +134,10 @@ const light = p.ground.toUpperCase() === '#FFFFFF';
   .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
   .three div { display: flex; flex-direction: column; gap: 10px; }
   .three p { margin: 0; font-size: 17px; color: var(--ink-2); }
+  .phone-demo { padding-bottom: 64px; }
+  .split { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center; }
+  .seen { flex: 1 1 300px; margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; color: var(--ink-2); }
+  .phone { flex: 0 1 300px; width: 300px; max-width: 100%; aspect-ratio: 390 / 844; border-radius: 34px; border: 10px solid var(--ink); background: var(--ink); }
   .gallery { padding: 8px 0 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
   .gallery div { aspect-ratio: 1; border: 1px dashed var(--rule); border-radius: 6px; display: flex; align-items: center; justify-content: center; font: 12px var(--mono); color: var(--muted); }
 </style>

@@ -28,6 +28,8 @@ const RULES = [
   ['Tailscale or local hostname', /\b[a-z0-9-]+\.(ts\.net|local)\b/i],
   ['path on the Air or the Mini', /\/Users\/|\/Volumes\/|~\/(ergo|ellipsis|ergo-merged|ergo-access)\b/],
   ['machine user name', /\b(kahleeeb|kogito)\b/i],
+  ['Maxx Impact database or keys', /\b[a-z]{20}\.supabase\.(co|in)\b|\bsb_(publishable|secret)_|\bvanta-(dev|prod|staging)\b/i],
+  ['Maxx Impact test data', /\bATH-\d{3}\b|\bTest (Coach|Player|Parent)\b|\bScratch (E2E|ACH)\b/],
   ['personal email', /[A-Za-z0-9._%+-]+@(gmail|icloud|me|outlook|yahoo)\.com/i],
 ];
 const BAD_NAMES = [

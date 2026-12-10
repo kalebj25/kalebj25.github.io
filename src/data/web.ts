@@ -4,14 +4,14 @@ import type { Kind } from '../scripts/physics';
 
 export interface WebNode {
   id: string; label: string; kind: Kind;
-  color?: string; href?: string; kindLabel?: string; line?: string; ground?: string; ink?: string;
+  color?: string; ring?: string; href?: string; kindLabel?: string; line?: string; ground?: string; ink?: string;
 }
 
 export function buildWeb(): { nodes: WebNode[]; edges: [number, number][] } {
   const nodes: WebNode[] = [{ id: 'me', label: 'Kaleb', kind: 'me' }];
   for (const p of projects) {
     nodes.push({
-      id: p.slug, label: p.name, kind: p.next ? 'next' : 'project', color: p.dot ?? p.ground,
+      id: p.slug, label: p.name, kind: p.next ? 'next' : 'project', color: p.dot ?? p.ground, ring: p.ring,
       href: href(p), kindLabel: p.kind, line: p.line, ground: p.ground, ink: p.ink,
     });
   }
