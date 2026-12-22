@@ -68,8 +68,15 @@ export function step(sim: Sim): void {
     const k = sim.kinds[i] === 'me' ? 0.05 : 1;
     q.vx += (W / 2 - q.x) * (k === 1 ? kx : k) * a; q.vy += (H / 2 - q.y) * (k === 1 ? ky : k) * a;
     q.vx *= 0.82; q.vy *= 0.82; q.x += q.vx; q.y += q.vy;
-    q.x = Math.max(px, Math.min(W - px, q.x)); q.y = Math.max(py, Math.min(H - py, q.y));
   }
+  const keepIn = () => {
+    for (let i = 0; i < n; i++) {
+      // Inside by the label's own half-width, so a long name is never cut off at the edge.
+      const q = p[i], rx = Math.max(px, ROOM[sim.kinds[i]][0] + 4), ry = Math.max(py, ROOM[sim.kinds[i]][1]);
+      q.x = Math.max(rx, Math.min(W - rx, q.x)); q.y = Math.max(ry, Math.min(H - ry, q.y));
+    }
+  };
+  keepIn();
   // Labels never sit on each other: overlapping nodes are moved apart.
   for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
     const [ri, hi] = ROOM[sim.kinds[i]], [rj, hj] = ROOM[sim.kinds[j]];
@@ -82,6 +89,7 @@ export function step(sim: Sim): void {
     if (i !== sim.held) { p[i].x -= sx; p[i].y -= sy; }
     if (j !== sim.held) { p[j].x += sx; p[j].y += sy; }
   }
+  keepIn(); // pushing labels apart must not push one past the edge
   sim.alpha *= 0.99;
 }
 

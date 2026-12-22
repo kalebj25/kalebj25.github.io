@@ -17,6 +17,8 @@ export interface Project {
   accent: string;
   /** Its dot in the web, when the field color won't read on paper. */
   dot?: string;
+  /** A small mark drawn inside its dot in the web (the dot grows to hold it, on the project's ground). */
+  webMark?: string;
   /** A ring around its dot in the web. */
   ring?: string;
   /** The ideas it's made of; these draw the lines in the web. */
@@ -74,6 +76,8 @@ export const projects: Project[] = [
     image: 'MOREOVER, its front page',
     ground: '#ECE9E2', ink: '#161514', accent: '#A3202F', dot: '#A3202F',
     ideas: ['News', 'Product', 'Design', 'AI'],
+    cardMark: { src: '/moreover/moreover-lockup.png', width: 1600, height: 1000 },
+    webMark: '/moreover/moreover-mark.svg',
     shots: [
       { src: '/moreover/moreover-front-light.jpg', alt: 'The MOREOVER front page on its light ground: the masthead, the lead story and the week’s figures', caption: 'The front page', width: 1280, height: 760 },
       { src: '/moreover/moreover-front-dark.jpg', alt: 'The same front page on the dark ground', caption: 'The same page, on the dark ground', width: 1280, height: 760 },
