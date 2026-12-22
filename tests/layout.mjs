@@ -23,7 +23,7 @@ let fails = 0, passes = 0;
 const ok = (cond, msg) => { if (cond) passes++; else { fails++; console.log(`!! ${msg}`); } };
 
 const sizes = [['desktop', 1440, 900], ['narrow', 900, 1000], ['phone', 375, 812]];
-const slugs = ['ergo', 'maxx-impact-path', 'lacuna', 'btwn-the-dots', 'render', 'robotics'];
+const slugs = ['ergo', 'maxx-impact-path', 'moreover', 'lacuna', 'btwn-the-dots', 'render', 'robotics'];
 const browser = await webkit.launch();
 
 const drawn = (page) => page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth)).then(() => page.waitForTimeout(200));
@@ -50,7 +50,7 @@ for (const [name, w, h] of sizes) {
     const r = e.getBoundingClientRect(), n = e.querySelector('.name').getBoundingClientRect();
     return { cls: e.className, x: r.x + r.width / 2, y: r.y + r.height / 2, n: { l: n.left, r: n.right, t: n.top, b: n.bottom } };
   }));
-  ok(nodes.length === 20, `${name}: 20 nodes in the web (got ${nodes.length})`);
+  ok(nodes.length === 22, `${name}: 22 nodes in the web (got ${nodes.length})`);
   for (const n of nodes) {
     ok(n.x >= web.x && n.x <= web.x + web.width && n.y >= web.y && n.y <= web.y + web.height, `${name}: node ${n.cls} inside the web`);
     ok(n.n.l >= web.x - 1 && n.n.r <= web.x + web.width + 1, `${name}: label of ${n.cls} not cut off`);
@@ -84,7 +84,7 @@ for (const [name, w, h] of sizes) {
   ok(!(await card.isVisible()), `${name}: a drag doesn't open a card`);
 
   // Bench and touch targets
-  ok((await page.locator('#bench a.bench-card').count()) === 6, `${name}: six bench cards`);
+  ok((await page.locator('#bench a.bench-card').count()) === 7, `${name}: seven bench cards`);
   const small = await page.locator('a.tap, .web button.node, .pips a').evaluateAll((els) =>
     els.filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.height < 44 || r.width < 44); }).map((e) => e.textContent.trim()));
   ok(small.length === 0, `${name}: small tap targets: ${small.join(', ')}`);

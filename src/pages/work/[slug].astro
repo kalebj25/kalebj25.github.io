@@ -12,6 +12,10 @@ const at = projects.indexOf(p);
 const after = projects[(at + 1) % projects.length];
 const shares = kin(p);
 const light = p.ground.toUpperCase() === '#FFFFFF';
+const lead = p.shots?.[0];
+const rest = p.shots?.slice(1) ?? [];
+const wide = rest.filter((x) => !x.phone);
+const phones = rest.filter((x) => x.phone);
 ---
 <Base title={`${p.name} · Kaleb Jackson`} description={p.line} paper={p.ground}>
   <main>
@@ -21,15 +25,23 @@ const light = p.ground.toUpperCase() === '#FFFFFF';
           <a class="tap mono" href="/#bench">← The bench</a>
           <a class="tap who" href="/">Kaleb Jackson</a>
         </header>
-        <div class:list={['hero', { wide: p.demo }]}>
+        <div class:list={['hero', { wide: p.demo || lead }]}>
           <div class="words">
             <div class="mono kicker">{p.no} · {p.kind} · {p.status}</div>
             {p.logo
               ? <h1 id="p-h" class="logo"><img src={p.logo.src} width={p.logo.width} height={p.logo.height} alt={p.name} /></h1>
               : <h1 id="p-h">{p.name}</h1>}
             <p>{p.line}</p>
+            {p.site && (p.site.live
+              ? <a class="go" href={p.site.href} rel="noopener">{p.site.label} →</a>
+              : <span class="go soon mono">{p.site.soon}</span>)}
           </div>
-          {p.demo
+          {lead
+            ? <figure class="demo frame">
+                <img src={lead.src} alt={lead.alt} width={lead.width} height={lead.height} />
+                {p.shotsNote && <figcaption class="mono">{p.shotsNote}</figcaption>}
+              </figure>
+            : p.demo
             ? <figure class="demo">
                 <video src={p.demo.laptop} poster={p.demo.laptopPoster} autoplay muted loop playsinline preload="metadata" aria-label={`${p.name}: a silent walk-through on a laptop`}></video>
                 <figcaption class="mono">{p.demo.note}</figcaption>
@@ -82,6 +94,22 @@ const light = p.ground.toUpperCase() === '#FFFFFF';
               <video class="phone" src={p.demo.phone} poster={p.demo.phonePoster} autoplay muted loop playsinline preload="metadata" aria-label={`${p.name}: a silent walk-through on a phone`}></video>
             </div>
           </section>
+        : p.shots
+        ? <section class="row screens" aria-labelledby="s-h">
+            <h2 id="s-h" class="label">On the page</h2>
+            <div class="body screens-body">
+              <div class="wide-shots">
+                {wide.map((x) => (
+                  <figure><img src={x.src} alt={x.alt} width={x.width} height={x.height} loading="lazy" /><figcaption>{x.caption}</figcaption></figure>
+                ))}
+              </div>
+              {phones.length > 0 && <div class="phone-shots">
+                {phones.map((x) => (
+                  <figure><img class="phone-shot" src={x.src} alt={x.alt} width={x.width} height={x.height} loading="lazy" /><figcaption>{x.caption}</figcaption></figure>
+                ))}
+              </div>}
+            </div>
+          </section>
         : <section class="gallery" aria-label="Gallery">
             <div>[ image ]</div><div>[ image ]</div><div>[ image ]</div>
           </section>}
@@ -122,6 +150,10 @@ const light = p.ground.toUpperCase() === '#FFFFFF';
   .demo { flex: 1 1 100%; margin: 0; display: flex; flex-direction: column; gap: 10px; }
   .demo video { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; background: var(--k); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35); }
   .demo figcaption { font-size: 12px; opacity: 0.7; }
+  .frame img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--k) 25%, transparent); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18); }
+  .go { align-self: flex-start; min-height: 48px; padding: 0 22px; border-radius: 24px; background: var(--a); color: var(--g); font-weight: 700; display: inline-flex; align-items: center; }
+  .field .go:hover { color: var(--g); }
+  .go.soon { background: transparent; color: var(--k); border: 1.5px dashed var(--a); font-size: 12px; }
   @media (max-width: 640px) { .shot { aspect-ratio: 4 / 3; } .words p { font-size: 18px; } .gallery { grid-template-columns: repeat(2, 1fr); } }
 
   .links { display: flex; flex-direction: column; gap: 14px; }
@@ -138,6 +170,14 @@ const light = p.ground.toUpperCase() === '#FFFFFF';
   .split { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center; }
   .seen { flex: 1 1 300px; margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; color: var(--ink-2); }
   .phone { flex: 0 1 300px; width: 300px; max-width: 100%; aspect-ratio: 390 / 844; border-radius: 34px; border: 10px solid var(--ink); background: var(--ink); }
+  .screens { padding-bottom: 64px; }
+  .screens-body { display: flex; flex-direction: column; gap: 32px; }
+  .wide-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+  .phone-shots { display: flex; flex-wrap: wrap; gap: 24px; }
+  .screens figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .screens img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); }
+  .screens img.phone-shot { width: 260px; max-width: 100%; border-radius: 26px; border: 8px solid var(--ink); }
+  .screens figcaption { font-size: 15px; color: var(--ink-2); }
   .gallery { padding: 8px 0 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
   .gallery div { aspect-ratio: 1; border: 1px dashed var(--rule); border-radius: 6px; display: flex; align-items: center; justify-content: center; font: 12px var(--mono); color: var(--muted); }
 </style>
